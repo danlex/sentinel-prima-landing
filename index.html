@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyVoice · Prototip DataDiggers</title>
+<meta name="description" content="Cum folosește MyVoice semnale de înscriere și un interviu scurt pentru a evalua riscul de fraudă în panelul DataDiggers.">
+<link rel="canonical" href="https://danlex.github.io/myvoice-landing/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MyVoice · Prototip DataDiggers">
+<meta property="og:description" content="Cum verifică MyVoice înscrierile în panelul DataDiggers și ce au arătat testele locale.">
+<meta property="og:url" content="https://danlex.github.io/myvoice-landing/">
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<header class="wrap top">
+<a class="brand" href="#acasa"><span class="mark" aria-hidden="true">▂▅▇▃</span>MyVoice <small>by DataDiggers</small></a>
+<nav aria-label="Navigare principală"><a href="#implementare">Cum funcționează</a><a href="#semnale">Semnale</a><a href="#rezultate">Cifre și teste</a></nav>
+</header>
+<main id="acasa">
+<section class="hero wrap" aria-labelledby="titlu">
+<div>
+<p class="eyebrow">PROTOTIP DATADIGGERS</p>
+<h1 id="titlu">Un interviu scurt pentru înscrieri mai sigure</h1>
+<p class="intro">Conturile duplicate și înscrierile automatizate pot distorsiona rezultatele sondajelor. MyVoice evaluează acest risc în panelul plătit DataDiggers prin semnale de înscriere și un interviu de 60–90 de secunde.</p>
+<a class="button" href="#implementare">Vezi cum funcționează</a>
+</div>
+<figure class="specimen">
+<div class="console"><span>FLUXUL INTERVIULUI</span><span class="console-dot" aria-hidden="true"></span></div>
+<div class="signal" aria-hidden="true"></div>
+<ol class="steps">
+<li><span>01</span> Spui numele</li>
+<li><span>02</span> Desenezi un număr</li>
+<li><span>03</span> Repeți trei cuvinte</li>
+<li><span>04</span> Răspunzi la o întrebare</li>
+</ol>
+<figcaption>Interviu ghidat în browser</figcaption>
+</figure>
+</section>
+<section class="section wrap" id="implementare">
+<p class="eyebrow">CE AVEM IMPLEMENTAT</p>
+<h2>De la interviu la decizie</h2>
+<div class="grid">
+<article><h3>Voce, desen și cameră</h3><p>Prototipul transcrie vocea local cu faster-whisper, verifică desenul și analizează semnale video și de dispozitiv. Gemini evaluează răspunsul deschis și anumite semnale vizuale.</p></article>
+<article><h3>Risc ponderat cu încrederea</h3><p>Fiecare verificare furnizează un scor de risc și un nivel de încredere. Serverul le combină într-o decizie ACCEPT sau REVIEW.</p></article>
+<article><h3>Revizuire și analiză</h3><p>Operatorul poate examina motivele și cadrele relevante. Prototipul păstrează rezultatele pe sesiune și include instrumente pentru analiză și calibrare.</p></article>
+</div>
+</section>
+<section class="section wrap" id="semnale" aria-labelledby="semnale-titlu">
+<p class="eyebrow">SCREENING LA ÎNSCRIERE</p>
+<h2 id="semnale-titlu">Cum obținem aproximativ 120 de puncte de date</h2>
+<p class="lead">Prototipul de screening documentează <strong>122 de câmpuri de analiză</strong>. Acesta este numărul de câmpuri din inventar după excluderea răspunsurilor din formular și a indicatorilor de confidențialitate. Disponibilitatea câmpurilor variază în funcție de browser, dispozitiv și permisiuni.</p>
+<div class="signal-grid">
+<article class="signal-card">
+<h3><span>91</span> de câmpuri în browser</h3>
+<dl>
+<dt>Browser și dispozitiv</dt><dd>Citim limba, dimensiunile ecranului și tipurile de interacțiune disponibile. Calculăm amprente tehnice din caracteristicile browserului.</dd>
+<dt>Completarea formularului</dt><dd>Măsurăm timpul până la prima tastă, numărul de corecturi și lipiri, mișcarea cursorului și ritmul de completare. Pentru lipire înregistrăm evenimentul, iar conținutul rămâne în clipboard.</dd>
+<dt>Rețea și permisiuni</dt><dd>Folosim datele despre conexiune și timpii de încărcare pe care îi oferă browserul. Coordonatele precise și diagnosticul de rețea locală țin de verificarea extinsă. Coordonatele cer și permisiunea browserului.</dd>
+</dl>
+</article>
+<article class="signal-card">
+<h3><span>31</span> de câmpuri pe server</h3>
+<dl>
+<dt>Confirmăm ce a raportat browserul</dt><dd>Comparăm identitatea și limba raportate cu antetele cererii primite și sintetizăm informațiile despre rețea.</dd>
+<dt>Analizăm e-mailul</dt><dd>Normalizăm aliasurile acceptate de furnizor, verificăm dacă domeniul este temporar și căutăm înregistrările DNS pentru primirea mesajelor.</dd>
+<dt>Căutăm legături între înscrieri</dt><dd>Verificăm dacă înscrieri recente au același dispozitiv, aceeași căsuță poștală sau un tipar de completare similar. O rețea comună, cum ar fi cea dintr-un birou, poate fi folosită de persoane diferite.</dd>
+</dl>
+</article>
+</div>
+<p class="source-note">Inventarul descrie prototipul de înscriere. Interviul are propriul set de verificări pentru voce, desen și cameră. <a href="https://github.com/danlex/myvoice/blob/codex-farm-registration-demo/farm/README.md#current-data-points-collected-by-the-demo">Dicționarul de date din repo</a></p>
+</section>
+<section class="section demo" id="demo" aria-labelledby="demo-titlu">
+<div class="wrap demo-grid">
+<div><p class="eyebrow">EXEMPLU INTERACTIV</p><h2 id="demo-titlu">Ce se întâmplă când o verificare rămâne neconcludentă?</h2><p>Alege un scenariu ilustrativ. Interviul trimite cazurile incerte la un operator și nu poate respinge automat o înscriere.</p>
+<div class="choices" role="group" aria-label="Scenarii"><button aria-pressed="true" data-case="accept">Verificări trecute</button><button aria-pressed="false" data-case="review">Verificare obligatorie lipsă</button></div></div>
+<div class="result" aria-live="polite" aria-atomic="true"><span class="eyebrow">REZULTAT ILUSTRATIV</span><strong id="verdict">ACCEPT</strong><p id="reason">Verificările obligatorii au trecut, iar evaluarea agregată permite continuarea înscrierii.</p></div>
+</div>
+</section>
+<section class="section wrap" id="rezultate" aria-labelledby="rezultate-titlu">
+<p class="eyebrow">CIFRE DIN PROTOTIP</p>
+<h2 id="rezultate-titlu">Ce măsurăm și ce putem verifica</h2>
+<dl class="metrics">
+<div><dt>Tipuri de verificări în interviu</dt><dd><strong>12</strong><span>Trei pentru voce, cinci pentru desen și patru pentru video, dispozitiv și legături între sesiuni.</span></dd></div>
+<div><dt>Repere în flux</dt><dd><strong>15</strong><span>Evenimente urmărite de la deschiderea paginii până la afișarea rezultatului.</span></dd></div>
+<div><dt>Cost estimat Gemini</dt><dd><strong>≈ 0,79 USD</strong><span>La 1.000 de interviuri, conform măsurării documentate pe baza tokenilor API. Transcrierea rulează local.</span></dd></div>
+</dl>
+<div class="signal-grid logs-grid">
+<article>
+<h3>Ce se vede în jurnalele aplicației</h3>
+<p>Jurnalul interviului păstrează scorurile și încrederea pe verificare, decizia finală și motivele trimiterii la revizuire. Jurnalul etapelor arată câte sesiuni ajung la cameră, la desen și la rezultat. Prototipul de înscriere are un jurnal separat pentru decizii și corelări între conturi.</p>
+</article>
+<article>
+<h3>Cum evaluăm rezultatele</h3>
+<p>Din jurnale putem calcula proporția de sesiuni ACCEPT și REVIEW, abandonul pe etapă și motivele frecvente de revizuire. Rezultatele confirmate ulterior de echipa operațională permit măsurarea detecțiilor corecte și a alertelor false.</p>
+</article>
+</div>
+<div class="lab-results">
+<p class="eyebrow">TESTE LOCALE CU DATE SINTETICE</p>
+<h3>Ce a înregistrat prototipul de înscriere</h3>
+<p>Testul HTTP a trecut toate cele 6 scenarii. Citirea jurnalului generat de aplicație a confirmat 8 înscrieri de test: 4 acceptate, 2 trimise la revizuire și 2 reținute fără activarea chestionarelor.</p>
+<p>Într-un test separat cu 102 înscrieri simulate, motorul a acceptat toate cele 30 de înscrieri etichetate legitime. Rezultatele pe scenarii arată cât de mult diferă reacția la tipuri de abuz.</p>
+<table class="case-table">
+<caption>Selecție de scenarii din setul de 102 înscrieri simulate</caption>
+<thead><tr><th scope="col">Scenariu</th><th scope="col">Reținute</th></tr></thead>
+<tbody>
+<tr><th scope="row">Adrese de e-mail temporare</th><td>12 din 12</td></tr>
+<tr><th scope="row">Aliasuri către aceeași căsuță poștală</th><td>11 din 12</td></tr>
+<tr><th scope="row">Reutilizarea aceluiași dispozitiv</th><td>8 din 12</td></tr>
+<tr><th scope="row">Identificatori de dispozitiv schimbați, cu un singur semnal de corelare</th><td>0 din 12</td></tr>
+<tr><th scope="row">Înscrieri marcate legitime în setul de test</th><td>0 din 30</td></tr>
+</tbody>
+</table>
+<p class="source-note">Cifrele provin din scenarii controlate. Rata de detecție în producție se măsoară separat, pe înscrieri cu rezultate confirmate. <a href="https://github.com/danlex/myvoice/blob/codex-farm-registration-demo/farm/README.md#3-corpus-driven-detection-test-the-volume-e2e">Metodologia testelor</a></p>
+</div>
+</section>
+<section class="section wrap" id="stadiu">
+<h2>Stadiul proiectului</h2>
+<p class="lead">Prototipul integrat poate fi rulat local, de la interviul în browser până la revizuirea de către operator. Proiectul include teste pentru scorul de risc, prelucrarea audio, semnalele de identitate și autentificare. Fluxul și testele oferă baza pentru documentarea validării în laborator (TRL 4).</p>
+</section>
+</main>
+<footer class="wrap foot"><span>MyVoice · DataDiggers</span><a href="#acasa">Înapoi sus</a></footer>
+</body>
+</html>
