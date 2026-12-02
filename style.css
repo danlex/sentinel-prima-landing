@@ -9,7 +9,6 @@ a:focus-visible, button:focus-visible { outline:3px solid var(--mint); outline-o
 .top,.foot { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-block:1.3rem; }
 .top { border-bottom:1px solid var(--line); }
 .brand { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; font:700 1.35rem 'Space Grotesk',sans-serif; text-decoration:none; }
-.brand small { color:var(--dim); font:500 .875rem 'DM Sans',sans-serif; }
 .mark { color:var(--mint); letter-spacing:.06em; }
 nav { display:flex; flex-wrap:wrap; gap:.35rem 1.5rem; }
 nav a,.foot a { text-decoration:none; color:var(--dim); }
